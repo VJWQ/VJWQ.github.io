@@ -58,9 +58,9 @@ h1 { font-size: 32px; font-weight: 700; text-align: center; margin: 0 0 14px; }
 .links a {
   display: inline-flex; align-items: center; justify-content: center;
   width: 40px; height: 40px; border-radius: 50%;
-  color: #222; transition: background-color .15s;
+  color: #222; transition: color .15s;
 }
-.links a:hover, .links a:focus-visible { color: #222; background: #fdecd8; }
+.links a:hover, .links a:focus-visible { color: var(--link); }
 .links svg { width: 21px; height: 21px; fill: currentColor; }
 .status { color: var(--red); font-weight: 700; margin-bottom: 0; }
 
