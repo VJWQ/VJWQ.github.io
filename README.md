@@ -23,6 +23,11 @@ The layout is adapted from [Jon Barron's website](https://jonbarron.info/)
 1. Put the figure in `imgs/` and run `python3 tools/make_assets.py imgs/<name>.png`.
 2. In `index.html`, copy an `<article class="pub">` block, move it to the right place in the list and edit it.
 
+## Editing the styles or the script
+
+`index.html` loads `stylesheet.css?v=...` and `site.js?v=...`. After changing either file, bump the `?v=` value in
+`index.html`; otherwise returning visitors can get the new page with the old cached file for a few minutes.
+
 ## Previewing locally
 
 ```
