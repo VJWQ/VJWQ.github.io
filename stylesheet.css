@@ -101,6 +101,8 @@ h1 { font-size: 32px; font-weight: 700; text-align: center; margin: 0 0 14px; }
 .title { font-weight: 700; }
 .info p { margin: 0; }
 .authors sup { font-size: .7em; line-height: 0; }
+.authors a { color: inherit; }
+.authors a:hover, .authors a:focus { color: var(--link); text-decoration: underline; }
 .soon { color: #abb0b8; }
 .award { color: var(--pink); }
 .hint { color: var(--green); font-style: italic; margin-top: 10px !important; }
