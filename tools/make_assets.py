@@ -13,7 +13,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBS = ["iam", "vcr", "transges", "iccv25", "socialgesture", "avgaze", "avconv",
-        "acl23", "egogan", "ego4d", "ijcv1", "tip", "repin",
+        "acl23", "egogan", "ego4d", "ijcv1", "tip", "repin-cover",
         "lerf", "egoforge", "pointtrack", "socialai"]
 FLAGS = ["cn", "hk", "mo", "us", "kh", "sg", "my", "au", "fr", "lu", "dk", "no",
          "is", "se", "fi", "pl", "de", "be", "es", "il", "qa", "ca"]
