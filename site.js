@@ -41,3 +41,14 @@
     }
   });
 })();
+
+// News: fade the top edge of the list in as it is scrolled away from the top.
+(function () {
+  var news = document.querySelector('.news');
+  if (!news) return;
+  function update() {
+    news.style.setProperty('--fade-top', Math.min(news.scrollTop, 30) + 'px');
+  }
+  news.addEventListener('scroll', update, { passive: true });
+  update();
+})();
