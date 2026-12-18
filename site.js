@@ -42,6 +42,44 @@
   });
 })();
 
+// Publications: the Selected / Full switch.
+(function () {
+  var section = document.getElementById('Publications');
+  if (!section) return;
+  var buttons = section.querySelectorAll('.pub-view button');
+
+  function setView(view) {
+    section.setAttribute('data-view', view);
+    Array.prototype.forEach.call(buttons, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-view') === view ? 'true' : 'false');
+    });
+  }
+
+  Array.prototype.forEach.call(buttons, function (b) {
+    b.addEventListener('click', function () { setView(b.getAttribute('data-view')); });
+  });
+
+  // A link to a paper that the Selected view leaves out (from Research, from
+  // Experience, or a URL ending in #paper) switches to Full first, so that the
+  // paper is there to scroll to.
+  function hiddenPaper(hash) {
+    var el = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+    return el && el.classList.contains('full-only') && section.getAttribute('data-view') !== 'full' ? el : null;
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a && hiddenPaper(a.getAttribute('href'))) setView('full');
+  });
+
+  function onHash() {
+    var el = hiddenPaper(location.hash);
+    if (el) { setView('full'); el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', onHash);
+  onHash();
+})();
+
 // News: fade the top edge of the list in as it is scrolled away from the top.
 (function () {
   var news = document.querySelector('.news');

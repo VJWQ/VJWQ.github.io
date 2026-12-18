@@ -86,7 +86,36 @@ h1 { font-size: 32px; font-weight: 700; text-align: center; margin: 0 0 14px; }
 .news li { display: grid; grid-template-columns: 5.1em minmax(0, 1fr); margin-bottom: 1px; }
 .news li:last-child { margin-bottom: 0; }
 
+/* ---------- Research, Experience ---------- */
+
+/* Rows of "label | text". On phones the label sits above the text. */
+section ul.rows { list-style: none; padding-left: 0; }
+.rows li { display: grid; grid-template-columns: 16.5em minmax(0, 1fr); column-gap: 10px; margin-bottom: 9px; }
+.rows li:last-child { margin-bottom: 0; }
+.row-pubs { display: block; font-size: 16px; color: var(--muted); }
+#Research > p { margin-bottom: 10px; }
+
+/* One colour per research thread: the thread's name in Research and the label
+   on each of its papers are the same pale box. None of the three is blue, so
+   a label never reads as a link. */
+.topic { border-radius: 4px; background: var(--topic-bg); color: var(--topic-text); white-space: nowrap; }
+.t-world  { --topic-text: #1f6a70; --topic-bg: #e1f0f0; }
+.t-human  { --topic-text: #5f4390; --topic-bg: #ece6f5; }
+.t-social { --topic-text: #8a5216; --topic-bg: #f7ecdc; }
+/* The negative margin lets the box overhang, so the name lines up with the text above it. */
+.rows .topic { justify-self: start; align-self: start; font-size: 15.5px; padding: 1px 9px; margin-left: -9px; }
+.venue .topic { font-size: 13px; padding: 2px 7px; margin-right: 2px; vertical-align: 1px; }
+
 /* ---------- Publications ---------- */
+
+/* Selected / Full. site.js switches data-view on the section. */
+.pubs-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 12px; }
+.pubs-head h2 { margin: 0; }
+.pub-view { margin: 0; font-size: 16px; color: var(--muted); }
+.pub-view button { font: inherit; color: var(--link); background: none; border: 0; padding: 4px 2px; cursor: pointer; }
+.pub-view button:hover, .pub-view button:focus-visible { color: var(--link-hover); }
+.pub-view button[aria-pressed="true"] { color: var(--text); font-weight: 700; cursor: default; }
+#Publications[data-view="selected"] .pub.full-only { display: none; }
 
 .pub {
   display: grid;
@@ -116,6 +145,7 @@ h1 { font-size: 32px; font-weight: 700; text-align: center; margin: 0 0 14px; }
 .authors a:hover, .authors a:focus { color: var(--link); text-decoration: underline; }
 .soon { color: #abb0b8; }
 .award { color: var(--pink); }
+.info .tldr { font-size: 15.5px; color: #555; margin-top: 3px; }
 .hint { color: var(--green); font-style: italic; margin-top: 10px !important; }
 
 /* ---------- Fun facts ---------- */
@@ -141,6 +171,8 @@ footer p { margin: 8px 0 0; }
     padding: 32px 14px 16px;
   }
   .photo { width: 210px; margin: 4px auto 20px; }
+
+  .rows li { grid-template-columns: 1fr; margin-bottom: 12px; }
 
   .news { height: 230px; padding-right: 6px; }
   .news li { grid-template-columns: 4.8em minmax(0, 1fr); margin-bottom: 6px; }
