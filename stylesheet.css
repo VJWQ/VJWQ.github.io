@@ -61,6 +61,7 @@ h1 { font-size: 32px; font-weight: 700; text-align: center; margin: 0 0 14px; }
 }
 .links a:hover, .links a:focus-visible { color: var(--link); }
 .links svg { width: 21px; height: 21px; fill: currentColor; }
+.email-plain { font-size: 16px; color: var(--muted); margin: 0 0 6px; }   /* shown only without JavaScript */
 .status { color: var(--red); font-weight: 700; margin-bottom: 0; }
 
 /* ---------- News ---------- */
