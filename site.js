@@ -1,3 +1,12 @@
+// Email link: the address is put together here, so the page source never
+// holds it as plain text for address-harvesting crawlers to pick up.
+// Without JavaScript the page shows it spelled out instead (see <noscript>).
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-u][data-d]'), function (a) {
+    a.setAttribute('href', 'mailto:' + a.getAttribute('data-u') + '@' + a.getAttribute('data-d'));
+  });
+})();
+
 // Demo clips on publication thumbnails.
 // Nothing is downloaded until the visitor hovers (or, on a phone, taps) the image.
 (function () {
